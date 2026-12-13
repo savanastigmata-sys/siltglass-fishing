@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SILTGLASS — a chalk-quarry fishing day</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">SILTGLASS<span>flooded chalk quarry &middot; salt weir</span></div>
+    <div class="stat" id="stat-spot"><label>SPOT</label><strong id="spot-name">Viaduct Arch</strong></div>
+    <div class="stat" id="stat-time"><label>TIME</label><strong id="time-name">Dusk 18:40</strong></div>
+    <div class="stat big" id="stat-catch"><label>CAUGHT TODAY</label><strong><span id="catch-count">0</span> fish</strong></div>
+    <div class="stat big gold" id="stat-worth"><label>DAY WORTH</label><strong><span id="day-worth">0</span> coins</strong></div>
+    <div class="stat" id="stat-coins"><label>PURSE</label><strong><span id="purse">0</span>c</strong></div>
+  </header>
+
+  <main id="stage">
+    <section id="water-wrap">
+      <canvas id="scene" width="880" height="724" aria-label="SILTGLASS fishing scene: cast from the salt weir, read the bite, fight the fish on line tension"></canvas>
+      <div id="banner" hidden></div>
+      <div id="hint">Move mouse to aim &middot; hold <b>SPACE</b> / mouse to charge the cast, release to throw</div>
+    </section>
+
+    <aside id="panel">
+      <div id="tension-box">
+        <div class="panel-title"><span>LINE TENSION</span><span id="tension-word">slack</span></div>
+        <div id="tension-track"><div id="tension-fill"></div><div id="tension-safe"></div></div>
+        <div id="fight-line">No fish on. Cast into the green water.</div>
+      </div>
+
+      <div id="action-row">
+        <button id="btn-cast" class="primary">CAST&nbsp; (hold)</button>
+        <button id="btn-strike">STRIKE!</button>
+        <button id="btn-reel">REEL&nbsp; (hold)</button>
+        <button id="btn-give">GIVE LINE</button>
+      </div>
+
+      <nav id="tabs">
+        <button data-tab="day" class="on">Day Log</button>
+        <button data-tab="spots">Spots</button>
+        <button data-tab="book">Logbook</button>
+        <button data-tab="shop">Tackle Shop</button>
+      </nav>
+      <div id="tab-body"></div>
+
+      <footer id="keys">
+        <b>1-4</b> spots &middot; <b>Space</b> cast / strike &middot; hold <b>R</b> reel &middot; <b>G</b> give line &middot; <b>T</b> wait an hour
+      </footer>
+    </aside>
+  </main>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

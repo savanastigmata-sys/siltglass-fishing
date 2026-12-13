@@ -1,0 +1,105 @@
+/* SILTGLASS layout: woodblock-print panels around the water, never over it.
+   The scene canvas owns the left of the screen; every readout lives in the
+   top bar or the right-hand panel so the water plane stays clear. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #10201f; overflow: hidden; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #f3ead2; }
+#app { width: 1280px; height: 800px; margin: 0 auto; display: flex; flex-direction: column;
+  background: #17302c; box-shadow: 0 0 0 4px #0a1715; }
+
+/* ---- top bar: spot, time, the counted catch, what the day is worth ---- */
+#topbar { height: 76px; flex: none; display: flex; align-items: stretch; gap: 0;
+  background: linear-gradient(#27473e, #1a352e); border-bottom: 4px solid #d9a441; }
+#brand { padding: 8px 18px 4px 20px; font-size: 34px; font-weight: bold; letter-spacing: 3px;
+  color: #f6ecd2; line-height: 1; border-right: 2px solid #3c5f52; }
+#brand span { display: block; font-size: 12.5px; letter-spacing: 1.6px; color: #b9d3c4;
+  font-style: italic; margin-top: 5px; font-weight: normal; }
+.stat { padding: 10px 16px 6px; border-right: 2px solid #3c5f52; min-width: 128px; }
+.stat label { display: block; font-size: 11px; letter-spacing: 2.4px; color: #9fc2ae; }
+.stat strong { font-size: 23px; color: #fdf6df; white-space: nowrap; }
+.stat.big strong { font-size: 30px; }
+.stat.gold strong { color: #ffc95e; }
+#stat-catch strong { color: #8fe3c0; }
+
+/* ---- stage: water left, panel right ---- */
+#stage { flex: 1; display: flex; min-height: 0; }
+#water-wrap { position: relative; width: 880px; flex: none; background: #0d2422; }
+#scene { display: block; width: 880px; height: 724px; cursor: crosshair; }
+#hint { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 14px;
+  background: rgba(8, 24, 21, .82); font-size: 16.5px; color: #e9f0d8; letter-spacing: .3px; }
+#hint b { color: #ffc95e; }
+#banner { position: absolute; top: 26px; left: 50%; transform: translateX(-50%);
+  background: rgba(10, 30, 26, .92); border: 3px solid #d9a441; border-radius: 10px;
+  padding: 12px 26px; font-size: 30px; font-weight: bold; color: #fdf6df; text-align: center;
+  white-space: nowrap; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+#banner small { display: block; font-size: 17px; font-weight: normal; color: #b9d3c4; margin-top: 3px; }
+
+#panel { flex: 1; display: flex; flex-direction: column; background: #f1e6c8; color: #22332b;
+  border-left: 4px solid #d9a441; min-width: 0; }
+.panel-title { display: flex; justify-content: space-between; font-size: 13px;
+  letter-spacing: 2.2px; font-weight: bold; color: #5a4632; }
+#tension-box { padding: 12px 16px 10px; background: #e7d9b4; border-bottom: 2px solid #c9b183; }
+#tension-word { color: #a33c1e; letter-spacing: 1px; }
+#tension-track { position: relative; height: 26px; margin: 7px 0 8px; border: 3px solid #22332b;
+  border-radius: 6px; background: #33463c; overflow: hidden; }
+#tension-fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: #7fb069;
+  border-right: 5px solid #fdf6df; }
+#tension-safe { position: absolute; top: 0; bottom: 0; left: 34%; width: 34%;
+  border-left: 2px dashed #fdf6df; border-right: 2px dashed #fdf6df; opacity: .8; }
+#fight-line { font-size: 17.5px; font-style: italic; min-height: 24px; }
+
+#action-row { display: grid; grid-template-columns: 1.25fr 1fr 1.15fr 1fr; gap: 8px; padding: 12px 14px 4px; }
+button { font-family: inherit; cursor: pointer; border: 3px solid #22332b; border-radius: 8px;
+  background: #fdf6df; color: #22332b; font-size: 16px; font-weight: bold; padding: 11px 4px; }
+button:hover { background: #ffe9ad; }
+button:active, button.held { background: #d9a441; color: #fff8e6; }
+button.primary { background: #1e6f5c; color: #f6ecd2; }
+button.primary:hover { background: #278a72; }
+button:disabled { opacity: .45; cursor: default; }
+
+#tabs { display: flex; gap: 6px; padding: 12px 14px 0; }
+#tabs button { flex: 1; border-bottom: none; border-radius: 8px 8px 0 0; background: #dcc99c; font-size: 15.5px; }
+#tabs button.on { background: #fdf6df; }
+#tab-body { flex: 1; overflow: hidden; margin: 0 14px; background: #fdf6df;
+  border: 3px solid #22332b; border-radius: 0 0 8px 8px; padding: 12px 14px; }
+#keys { padding: 9px 16px 11px; font-size: 14.5px; color: #5a4632; text-align: center; }
+
+/* ---- day log rows ---- */
+.log-head { display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 2px solid #c9b183; padding-bottom: 6px; margin-bottom: 8px; }
+.log-head h2 { margin: 0; font-size: 21px; }
+.log-head .worth { font-size: 21px; font-weight: bold; color: #a86e14; }
+.log-row { display: flex; align-items: center; gap: 9px; padding: 2.5px 0;
+  border-bottom: 1px dotted #c9b183; font-size: 17px; }
+.log-row canvas { flex: none; }
+.log-row .nm { flex: 1; font-weight: bold; }
+.log-row .wt { color: #5a4632; }
+.log-row .pr { font-weight: bold; color: #a86e14; min-width: 64px; text-align: right; }
+.log-empty { font-style: italic; font-size: 17px; color: #5a4632; padding: 10px 0; }
+.sell-row { display: flex; gap: 8px; margin-top: 9px; }
+.sell-row button { flex: 1; }
+.shop-strip { margin-top: 9px; background: #27473e; color: #f3ead2; border-radius: 8px; padding: 7px 12px; }
+.shop-strip .panel-title { color: #d9c48f; }
+.shop-strip .gear-line { font-size: 15.5px; margin-top: 3px; white-space: nowrap; }
+.shop-strip .panel-title { white-space: nowrap; font-size: 12px; }
+.shop-strip b { color: #ffc95e; }
+
+/* ---- spots / logbook / shop cards ---- */
+.card { border: 2px solid #c9b183; border-radius: 8px; padding: 7px 11px; margin-bottom: 7px; background: #fffaf0; }
+.card.on { border-color: #1e6f5c; background: #e6f2e4; box-shadow: inset 0 0 0 2px #1e6f5c; }
+.card h3 { margin: 0 0 2px; font-size: 18px; display: flex; justify-content: space-between; }
+.card p { margin: 0; font-size: 14.5px; color: #44554a; line-height: 1.28; }
+.card .tag { font-size: 13px; color: #a86e14; font-weight: bold; letter-spacing: .6px; }
+.card button { margin-top: 5px; padding: 4px 12px; font-size: 14.5px; }
+.book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.book-cell { border: 2px solid #c9b183; border-radius: 8px; padding: 4px 7px 3px; background: #fffaf0; text-align: center; }
+.book-cell canvas { display: block; margin: 0 auto; }
+.book-cell .bn { font-weight: bold; font-size: 15px; line-height: 1.15; }
+.book-cell .bd { font-size: 12.5px; color: #5a4632; line-height: 1.2; }
+.book-cell.locked { opacity: .55; }
+.gear-row { display: flex; align-items: center; gap: 10px; }
+.gear-row .grow { flex: 1; }
+.gear-row button { min-width: 92px; }
+.pips { letter-spacing: 3px; color: #d9a441; font-size: 15px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
